@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Safeer Rafique — Mechatronics Engineering Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c1220;--ink:#E8ECF1;--mut:#8A94A3;--blue:#3B82F6;--cy:#00A3FF;--line:#222a35;--amb:#FFB347}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Archivo,system-ui,sans-serif;
+ background-image:radial-gradient(#ffffff14 1px,transparent 1.2px);background-size:28px 28px;background-attachment:fixed}
+.mono,.ro,.ctl,small,.slot{font-family:'JetBrains Mono',monospace}
+a{color:inherit}
+/* HERO */
+.hero{min-height:100vh;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding:90px 20px}
+.bar{position:absolute;top:22px;left:0;right:0;font:12px 'JetBrains Mono';letter-spacing:.14em;color:var(--mut)}
+h1{font:900 clamp(52px,12.5vw,190px)/.9 Archivo;letter-spacing:-.04em;margin:0;position:relative;z-index:2}
+.ul{width:min(640px,72vw);height:16px;margin:12px auto 30px;position:relative;z-index:2}
+.links{position:relative;z-index:2}.links a{font:700 14px 'JetBrains Mono';margin:0 14px;text-decoration:none;border-bottom:2px solid var(--blue);padding-bottom:3px;display:inline-block}
+.links a:hover{color:var(--cy)}
+.wfs{position:relative;z-index:2;display:grid;grid-template-columns:repeat(6,1fr);gap:12px;width:min(1080px,100%);margin-top:34px}
+.wf{cursor:pointer;color:var(--blue);border:1px solid var(--line);background:#0b0d11cc;padding:14px 8px 10px;transition:color .2s,border-color .2s,transform .2s}
+.wf:hover{color:#fff;border-color:var(--cy);transform:translateY(-3px)}
+.wf svg{width:84px;max-width:100%;display:block;margin:0 auto;fill:none;stroke:currentColor;stroke-width:1.5}
+.wf span{display:block;font:700 11px 'JetBrains Mono';text-align:center;color:var(--ink);margin-top:8px}
+@media(max-width:900px){.wfs{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:520px){.wfs{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.cta{padding:14px 22px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* INTRO + SKILLS */
+.skills{max-width:1180px;margin:0 auto;padding:90px 24px 70px;border-top:1px solid var(--line)}
+.skills h2{font:900 clamp(34px,6vw,76px)/1 Archivo;letter-spacing:-.03em;margin:8px 0 28px}
+.skills dl{margin:0;border:1px solid var(--line)}
+.skills .row{display:grid;grid-template-columns:200px 1fr;border-bottom:1px solid var(--line)}
+.skills .row:last-child{border-bottom:0}
+.skills dt{padding:16px;font:700 12px 'JetBrains Mono',monospace;letter-spacing:.1em;color:var(--cy);text-transform:uppercase;border-right:1px solid var(--line)}
+.skills dd{margin:0;padding:12px 16px;display:flex;flex-wrap:wrap;gap:4px 0}
+.skills dd i{display:inline-block;font-style:normal;font-size:13px;border:1px solid var(--blue);color:var(--blue);padding:2px 10px;margin:4px 8px 4px 0}
+@media(max-width:700px){.skills .row{grid-template-columns:1fr}.skills dt{border-right:0;border-bottom:1px solid var(--line);padding:12px 16px}}
+/* PROJECTS */
+.proj{max-width:1180px;margin:0 auto;padding:110px 24px 90px;border-top:1px solid var(--line)}
+.meta{color:var(--cy);font-size:14px;letter-spacing:.1em}
+.proj h2{font:900 clamp(34px,6vw,76px)/1 Archivo;letter-spacing:-.03em;margin:8px 0 18px}
+.ov{max-width:70ch;color:#c6cdd8}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));border:1px solid var(--line);margin:30px 0 16px}
+.metrics div{padding:16px;border-right:1px solid var(--line)}
+.metrics b{display:block;font:900 30px/1.1 Archivo;color:var(--cy)}.metrics small{color:var(--mut);font-size:11px;letter-spacing:.06em}
+.tags i{display:inline-block;font-style:normal;font-size:12px;border:1px solid var(--blue);color:var(--blue);padding:2px 10px;margin:0 8px 8px 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;margin:30px 0}
+.cols h4{margin:0 0 6px;font-size:18px}.cols p{margin:0;color:#b4bcc9;font-size:15.5px}
+.proj h3{font-size:12px;letter-spacing:.16em;color:var(--mut);margin:44px 0 12px}
+/* WIDGETS */
+.widget{border:1px solid var(--blue);background:#0b0d11;padding:14px}
+.widget canvas{width:auto;height:auto;max-width:100%;max-height:min(56vh,520px);display:block;margin:0 auto;background:#080a0d;touch-action:none}
+.widget{max-width:900px;margin:0 auto}
+.proj h3.simh{text-align:center}
+.widget .ctl,.widget .ro{justify-content:center;text-align:center}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:700px){.split{grid-template-columns:1fr}}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:12px 0;font-size:12px;color:var(--mut)}
+.ctl label{display:flex;gap:8px;align-items:center}.ctl input[type=range]{accent-color:var(--blue)}
+.b{font:700 12px 'JetBrains Mono';background:transparent;color:var(--ink);border:1px solid var(--blue);padding:6px 12px;cursor:pointer}
+.b:hover,.b.on{background:var(--blue);color:#fff}
+.ro{font-size:12.5px;color:var(--cy);display:flex;flex-wrap:wrap;gap:4px 22px;min-height:20px}
+.bar2{display:grid;grid-template-columns:130px 1fr 44px;gap:8px;align-items:center;font:12px 'JetBrains Mono';margin:5px 0}
+.bar2 div i{display:block;height:14px;background:#26406e}.bar2.top div i{background:var(--cy)}
+/* MEDIA */
+.media{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:14px}
+.media iframe,.media video,.media img{width:100%;aspect-ratio:16/9;object-fit:contain;border:1px solid var(--line);background:#000;display:block}
+.slot{aspect-ratio:16/9;border:1px dashed var(--blue);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:12px;text-align:center;padding:8px}
+.story{max-width:72ch}.story p{margin:0 0 14px;color:#c0c8d4;font-size:16px}.story b{color:#fff}
+.sgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,470px);gap:48px;align-items:start}.sgrid .isoWrap{position:sticky;top:90px;margin-top:44px}
+.isoWrap{margin:0;border:1px solid var(--line);background:radial-gradient(circle at 50% 40%,#101722,#0b0d11);padding:10px 10px 8px}
+.isoWrap figcaption{font-size:11px;letter-spacing:.14em;color:var(--mut);text-align:center}
+.isoSvg{width:100%;height:auto;display:block}
+.isoSvg *{fill:none;stroke-width:1.3;stroke-linejoin:round;stroke-linecap:round}
+.isoSvg .g{stroke:#161e2b;stroke-width:1}.isoSvg .g2{stroke:#1f2c40}
+.isoSvg .l{stroke:#3B82F6}.isoSvg .h{stroke:#3B82F655;stroke-dasharray:3 3}.isoSvg .c{stroke:#00A3FF;stroke-width:1.6}
+.isoSvg .a{stroke:#FFB347;stroke-width:1.6}.isoSvg .o{stroke:#ff7a59;stroke-dasharray:4 3}.isoSvg .w{stroke:#e8ecf1;stroke-width:1.8}
+.isoSvg .dash{stroke:#FFB34799;stroke-dasharray:4 4}
+.isoSvg .dot{fill:#2a3a55;stroke:none}.isoSvg .dotOn{fill:#00A3FF;stroke:none}
+.isoSvg{filter:drop-shadow(0 0 6px #3B82F633)}
+@media(max-width:900px){.sgrid{grid-template-columns:1fr;gap:10px}.sgrid .isoWrap{position:static;margin-top:20px}}
+.tag{max-width:46ch;margin:0 auto 26px;font-size:clamp(16px,2.1vw,20px);color:#c6cdd8;position:relative;z-index:2}
+.tag b{color:#fff;font-weight:700}
+.cta{position:relative;z-index:2;display:inline-flex;align-items:center;gap:12px;margin:0 0 26px;padding:16px 30px;background:var(--amb);color:#14100a;font:700 15px 'JetBrains Mono',monospace;letter-spacing:.08em;text-decoration:none;text-transform:uppercase;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);transition:transform .15s,background .15s}
+.cta:hover{background:#ffc46b;transform:translateY(-2px)}
+.cta svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4}
+.led{display:inline-flex;align-items:center;gap:9px;font:700 12px 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--amb);border:1px solid #ffb34766;padding:6px 12px;margin-bottom:22px;position:relative;z-index:2}
+.led i{width:8px;height:8px;border-radius:50%;background:var(--amb);box-shadow:0 0 8px var(--amb);animation:bl 1.4s steps(2) infinite}
+@keyframes bl{50%{opacity:.15}}
+.trace{stroke-dasharray:14 10;animation:tr 1.6s linear infinite}
+@keyframes tr{to{stroke-dashoffset:-48}}
+.yt{grid-column:1/-1;max-width:900px}
+.ytf{position:relative;aspect-ratio:16/9;border:1px solid var(--line);background:#000}
+.ytf iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ytl{display:inline-flex;align-items:center;gap:10px;margin-top:12px;padding:12px 22px;background:var(--amb);color:#14100a;font:700 13px 'JetBrains Mono',monospace;letter-spacing:.06em;text-decoration:none;text-transform:uppercase}
+.ytl svg{width:16px;height:16px;fill:currentColor}.ytl:hover{background:#ffc46b}
+.demo{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:34px 20px;text-align:center;border:1px solid var(--amb);background:linear-gradient(135deg,#1a140a,#0b0d11);text-decoration:none}
+.demo span{font:700 12px 'JetBrains Mono',monospace;letter-spacing:.14em;color:var(--mut)}
+.demo strong{display:inline-flex;align-items:center;gap:14px;background:var(--amb);color:#14100a;font:900 clamp(20px,3.4vw,30px) Archivo,sans-serif;letter-spacing:.04em;padding:18px 40px;text-transform:uppercase;transition:transform .15s,background .15s}
+.demo strong svg{width:26px;height:26px;fill:currentColor}
+.demo:hover strong{background:#ffc46b;transform:scale(1.03)}
+.vw{position:relative}
+.vw video{cursor:pointer}
+.vw.demoV{grid-column:1/-1;width:100%;max-width:1000px;margin:10px auto 18px}
+.vw.demoV video{aspect-ratio:16/9;max-height:82vh;object-fit:contain}
+.vcap{position:absolute;top:10px;left:10px;z-index:2;background:var(--amb);color:#14100a;font:700 12px 'JetBrains Mono',monospace;letter-spacing:.12em;padding:5px 12px;pointer-events:none}
+.vc{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:12px;padding:10px 12px;background:linear-gradient(transparent,#000c)}
+.vp{font:700 14px 'JetBrains Mono',monospace;color:#fff;background:#0b0d11cc;border:1px solid var(--blue);width:38px;height:32px;cursor:pointer}
+.vp:hover{background:var(--blue)}
+.vs{flex:1;accent-color:var(--amb)}
+.media img{cursor:zoom-in;aspect-ratio:auto;max-height:520px;transition:border-color .2s}
+.media img:hover{border-color:var(--cy)}
+.zoomhint{font:12px 'JetBrains Mono',monospace;color:var(--mut);margin:0 0 10px}
+#lb{position:fixed;inset:0;z-index:99;background:#05070bf2;display:none;align-items:center;justify-content:center;flex-direction:column;cursor:zoom-out}
+#lb.on{display:flex}
+#lb .st{max-width:96vw;max-height:88vh;overflow:auto;touch-action:pan-x pan-y pinch-zoom}
+#lb img{display:block;max-width:96vw;max-height:88vh;transition:max-width .2s,max-height .2s;cursor:zoom-in}
+#lb.z img{max-width:none;max-height:none;width:200%;cursor:zoom-out}
+#lb .cap{font:12px 'JetBrains Mono',monospace;color:var(--mut);margin-top:10px}
+#lb button{position:absolute;top:16px;right:18px;font:700 26px/1 'JetBrains Mono',monospace;background:transparent;color:#fff;border:1px solid #fff5;width:44px;height:44px;cursor:pointer}
+footer{text-align:center;padding:120px 20px 80px;border-top:1px solid var(--line)}
+footer h2{font:900 clamp(34px,7vw,90px)/1 Archivo;letter-spacing:-.03em;margin:0 0 24px}
+</style></head><body>
+
+<header class="hero" id="top">
+ <div class="bar">MECHATRONICS ENGINEERING · UNIVERSITY OF WATERLOO</div>
+ <div class="led"><i></i>OPEN TO WINTER 2027 CO-OP</div>
+ <h1>Safeer Rafique</h1>
+ <svg class="ul" viewBox="0 0 640 16" preserveAspectRatio="none"><path d="M4 10 C120 3 260 14 400 7 S590 5 636 9" fill="none" stroke="#3B82F6" stroke-width="5" stroke-linecap="round"/><path class="trace" d="M4 10 C120 3 260 14 400 7 S590 5 636 9" fill="none" stroke="#FFB347" stroke-width="2" stroke-linecap="round"/></svg>
+ <p class="tag">Mechatronics engineering student interested in robotics, embedded systems, PCB design, and electromechanical development.</p>
+ <a class="cta" href="https://drive.google.com/file/d/1lqF4J8ExMw6ZNRVWKfYENQNjkm7DxbW2/view?usp=sharing" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>View Résumé (PDF)</a>
+ <nav class="links"><a href="#skills">Skills</a><a href="#p1">Projects</a><a href="https://www.linkedin.com/in/safeer-rafique-24981b299" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:safeer.rafique@uwaterloo.ca">Email</a></nav>
+</header>
+
+<section class="skills" id="skills">
+ <div class="meta mono">TECHNICAL SKILLS</div>
+ <h2>Skills</h2>
+ <dl>
+  <div class="row"><dt>Programming</dt><dd><i>C++</i><i>Python</i><i>Great Cow BASIC</i><i>Arduino</i><i>PIC Microcontrollers</i><i>Object-Oriented Programming (OOP)</i></dd></div>
+  <div class="row"><dt>Robotics / Electronics</dt><dd><i>Embedded Systems</i><i>Sensor Integration</i><i>Motor Control</i><i>Circuit Assembly</i><i>Soldering</i><i>Multimeter</i><i>PCB Design</i><i>Schematic Design</i><i>TraxMaker</i><i>Circuit Debugging</i><i>Autonomous Navigation</i><i>Swarm Coordination</i><i>Sensor-Based Control</i><i>VEX IQ</i></dd></div>
+  <div class="row"><dt>CAD / Manufacturing</dt><dd><i>SolidWorks</i><i>AutoCAD</i><i>Onshape</i><i>3D Modelling</i><i>FDM 3D Printing</i><i>Machine Shop Practices</i></dd></div>
+  <div class="row"><dt>Engineering / Software</dt><dd><i>Troubleshooting</i><i>Testing</i><i>Debugging</i><i>Systems Integration</i></dd></div>
+  <div class="row"><dt>Other</dt><dd><i>Microsoft Office</i><i>Google Workspace</i></dd></div>
+  <div class="row"><dt>Certifications</dt><dd><i>First Aid</i><i>CPR C</i></dd></div>
+ </dl>
+</section>
+
+<main id="projects"></main>
+
+<footer id="contact">
+ <h2>Looking for a Winter 2027 co-op.</h2>
+ <a class="cta" href="https://drive.google.com/file/d/1lqF4J8ExMw6ZNRVWKfYENQNjkm7DxbW2/view?usp=sharing" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>View Résumé (PDF)</a>
+ <nav class="links"><a href="mailto:safeer.rafique@uwaterloo.ca">safeer.rafique@uwaterloo.ca</a><a href="https://www.linkedin.com/in/safeer-rafique-24981b299" target="_blank" rel="noopener">linkedin.com/in/safeer-rafique-24981b299</a><a href="tel:6479737018">647-973-7018</a></nav>
+</footer>
+
+<script>
+/* =====================================================================
+   CONFIG — edit text, metrics, filenames and YouTube IDs here.
+   Put images/videos in a folder called  media/  next to index.html.
+   Missing files show a dashed slot with the exact filename expected.
+   ===================================================================== */
+const MEDIA_DIR = 'media/';
+const PROJECTS = [
+ { num:'01', year:'2026', title:'Autonomous Pipe-Mapping & Scanning Robot', widget:0, youtube:null,
+   overview:'An autonomous robot that drives through an enclosed test tunnel and maps its walls. One distance sensor on a geared sweep mount swings left and right while the robot creeps forward, and every reading is combined with the robot’s motion to build a 2D wall map and a 3D point cloud.',
+   metrics:[['2D + 3D','POINT CLOUD MAPPING'],['GEARED','SENSOR SWEEP MOUNT'],['47 ms','SENSOR DELAY CORRECTED'],['6,510','READINGS KEPT OF 7,512'],['6,616','POINTS IN THE 3D SCAN'],['2026','BUILD YEAR']],
+   tags:['SOLIDWORKS','MECHANICAL','SENSORS','EMBEDDED','DATA MAPPING'],
+   breakdown:[['Chassis & sweep mechanism','I designed a compact chassis in SolidWorks around a geared sweeping mechanism. The gears turn the distance sensor through an arc, so a single sensor covers the full width of the tunnel instead of needing a row of sensors.'],
+              ['Mapping while driving','The robot crawls through a curved, zig-zag test tunnel while I log the sensor’s sweep angle together with odometry. Each reading is a distance and an angle, which places one dot on a wall.'],
+              ['Sensor-delay correction','The distance reading arrives 47 ms after it is measured. Corrected for that delay, the left and right sweeps of the same wall sit 3.7 mm apart instead of 24 mm.']],
+   story:['<b>How a scan is built.</b> The sensor reports how far away the wall is and the sweep gear tells me which direction it was pointing. Add the robot’s position from odometry and each reading becomes a point in the tunnel. For the 2D map the sensor sweeps across the tunnel; for the 3D scan it points down and sweeps across, and each point is coloured by its height above the floor (up to about 160 mm).',
+          '<b>Results.</b> The 2D map keeps 6,510 of 7,512 readings after filtering and traces both walls of the tunnel along the path the robot drove. The 3D scan holds 6,616 points and shows the floor and the wall heights.'],
+   challenge:'The sensor’s reading lags by about 47 ms, and the sensor is moving during that time, so every reading was plotted at the wrong angle. Because the sweep goes left and then right, each wall showed up twice, one copy per direction. I corrected for the delay before plotting. Drag the slider in the simulator to see the same effect: at 0 ms the walls split in two, near 47 ms they lock together.',
+   images:['pipe_mapper_cad.jpg','pipe_mapper_tunnel.jpg','1-tunnel-map-2d-scan.jpg','2-tunnel-in-3d.jpg','3-sensor-delay-before-and-after.jpg'], videos:['pipe_mapper_robot.mp4','pipe_mapper_tunnel.mp4','pipe_mapper_sim.mp4'] },
+ { num:'02', year:'2026', title:'“Fire-Drill” Autonomous Firefighter Robot', widget:1, youtube:null,
+   overview:'A 3-tier autonomous robot that finds a lit candle in a 4-room maze and puts it out with a high-speed blower fan, without driving into the floor pits. I designed and built it with a project partner for the firefighter-robot competition.',
+   metrics:[['−15 s','PER ROOM SEARCH TIME SAVED'],['4-ROOM','AUTONOMOUS MAZE'],['3-TIER','WOODEN CHASSIS'],['QSD123','IR FLAME SENSOR'],['TIP120','BLOWER FAN DRIVER'],['1000 µF','POWER RAIL FILTERING']],
+   tags:['GREAT COW BASIC','TRAXMAKER','ONSHAPE','PCB ETCHING','AUTONOMOUS NAVIGATION'],
+   breakdown:[['Doorway IR screening & right-hand navigation','Front and right-side Parallax proximity sensors (28105) keep the robot following the right wall. At each doorway it stops and looks into the room with a housed QSD123 flame phototransistor (150 kΩ sensitivity tuning). If there is no flame it skips the room, which saves about 15 s per room.'],
+              ['Priority hazard interlocks','Front-mounted floor phototransistors read the white line marking a pit (<0.8 V). That input has interrupt priority, so the robot stops and backs away from a hazard even while it is chasing the flame.'],
+              ['Multi-board power & flyback protection','I etched separate motor/fan, sensor and main-control PCBs in TraxMaker. A 1000 µF capacitor across the rails stops brownout resets in high-torque turns, and a TIP120 switch with a flyback diode drives the 12 V blower fan.']],
+   story:['<b>The task.</b> The competition rules limit the robot to a 31 × 31 × 27 cm box, put the candle flame 15–20 cm above the floor, and require the robot to find the candle before putting it out and to come within 30 cm of it without touching it.',
+          '<b>The hardware.</b> A PIC16F887 microcontroller runs the program, written in Great Cow BASIC. An L293D drives the two GM8 gearmotors and an LM7805 supplies the logic. The schematic also includes wall-sensor headers, the flame sensor, the floor-line sensor, an LCD header for debugging and a PICkit programming header. The sensors read as analog voltages through the PIC’s A/D converter, and I tuned the thresholds by testing in the arena.',
+          '<b>The run.</b> The robot follows the right wall, stops at each doorway, looks for flame, and either skips the room or enters and aims the blower. Floor-line detection overrides all of it. The simulator above runs the same logic on a maze you can edit.'],
+   challenge:'When the motors turned hard, the supply sagged enough to reset the microcontroller. Splitting the circuits across separate boards and adding a 1000 µF capacitor across the rails fixed the resets. The blower fan is an inductive load, so it needs a TIP120 switch and a flyback diode to protect the electronics.',
+   images:['firedrill_maze.jpg','firedrill_chassis.jpg','firedrill_cad_1.jpg','firedrill_cad_2.jpg'], videos:['firefighter_demo.mp4'] },
+ { num:'03', year:'2024–2025', title:'“Speed Bump” Autonomous Sumo Robot', widget:2, youtube:null,
+   overview:'A compact ~2 lb autonomous sumo robot that finds an opponent with a 38 kHz infrared sensor, wedges under it with a curved aluminum plow, and pushes it out of a 3-ft ring without crossing the white boundary line itself.',
+   metrics:[['38 kHz','MODULATED IR RADAR'],['241:1','GM2 GEARED MOTORS'],['3 FT','COMPETITION RING'],['PIC16F628A','MICROCONTROLLER'],['<0.8 V','EDGE LINE TRIGGER'],['2','CUSTOM ETCHED PCBS']],
+   tags:['GREAT COW BASIC','TRAXMAKER','ONSHAPE','H-BRIDGE','SIGNAL CONDITIONING'],
+   breakdown:[['Dual-PCB architecture & power regulation','Motor control (PIC16F628A, L293D H-bridge, LM7805 5 V regulator) and detection circuitry sit on two separate etched PCBs. That removed the wire tangle and let me test each board on its own with a multimeter.'],
+              ['38 kHz modulated opponent detection','The IR emitter is driven with a 38 kHz square wave cleaned up by a 74HC04 buffer. The Vishay TSSP4038 receiver only responds to that frequency, so room light does not trigger it. It sits flush through the front ramp and pulls its output to <0.8 V when it sees an opponent.'],
+              ['Optical boundary detection & leverage','A bottom-mounted bright LED and phototransistor read <0.8 V over the white line and >1.8 V over the black ring. In Onshape I modelled a forward-biased chassis with rear-mounted GM2 (241:1) motors so the sloped plow rides flush against the floor.']],
+   story:['<b>Strategy.</b> The robot turns on the spot to search. When the receiver sees a reflected 38 kHz pulse, it drives straight at the opponent and the curved plow slides underneath. When the floor sensor sees the white edge, it reverses and pivots back toward the ring.',
+          '<b>Testing.</b> I checked detection coverage across the whole ring by moving a target around it and watching the receiver output. I also designed and soldered the custom H-bridge motor driver and used a digital multimeter to check continuity, measure voltages and find faults.'],
+   challenge:'Early wiring between boards got tangled and made faults hard to trace. Splitting the electronics into two PCBs with clear connectors made every signal measurable, and the sensor placement through the ramp made detection reliable against low-profile opponents.',
+   images:['sumo_ring.jpg','sumo_closeup.jpg','sumo_cad_1.jpg','sumo_cad_2.jpg'], videos:['sumo_demo.mp4'] },
+ { num:'04', year:'2025', title:'ERABLab Multi-Robot Swarm Coordination', widget:3, youtube:null,
+   overview:'During a 120-hour Robotics Trainee placement at the University of Waterloo’s ERABLab, I programmed groups of up to 9 DJI RoboMaster EP robots to move together as a swarm.',
+   metrics:[['9','DJI ROBOMASTER EP ROBOTS'],['3','SWARM BEHAVIOURS'],['120 HRS','LAB RESEARCH & TESTING'],['PYTHON','REAL-TIME CONTROL']],
+   tags:['PYTHON','SWARM ROBOTICS','SIM-TO-REAL','MULTI-ROBOT SYSTEMS','DEBUGGING'],
+   breakdown:[['Decentralized swarm control','The three behaviours are circle formation, formation tightening and leader-follower navigation. Each robot works out where it should be from position and sensor data, instead of me hard-coding a path for each one.'],
+              ['Sim-to-hardware transfer','I tested every algorithm in simulation first, then moved it to the physical robots once it behaved.'],
+              ['Debugging on real robots','Hardware showed problems the simulation hid: jittering, pulsing and motion freezes. I found each cause by changing one parameter at a time and re-testing.']],
+   story:['<b>How the control works.</b> Every follower computes a target position from the leader, for example a point on a circle around it, then drives toward that point in proportion to the error. Robots also push away from each other when they get too close.',
+          '<b>Working with the lab.</b> I worked alongside university researchers and graduate students on autonomous robotics development and testing. The video below shows the orbit simulation, and the simulator above lets you recreate the controller yourself, including the jitter you get when the gain is too high.'],
+   challenge:'Parameters that looked fine in simulation caused jitter, pulsing and drift on real robots. Isolating one parameter at a time showed which were responsible, and retesting after each change confirmed the fix.',
+   images:['erablab_robots.jpg'], videos:['erablab_demo.mp4','erablab_orbit_sim.mp4'] },
+ { num:'05', year:'2024', title:'5×5×5 LED Cube', widget:4, youtube:null,
+   overview:'A 125-LED 3D display that I designed, soldered and programmed myself, with a hand-routed board and animation firmware written in Great Cow BASIC.',
+   metrics:[['125','INDIVIDUAL LEDS'],['5×5×5','3D MATRIX'],['GCBASIC','FIRMWARE'],['TRAXMAKER','PCB LAYOUT']],
+   tags:['EMBEDDED','GREAT COW BASIC','TRAXMAKER','SOLDERING','DEBUGGING'],
+   breakdown:[['Circuit & board','I drew the schematic and routed the board in TraxMaker, then soldered and assembled the 5×5×5 cube.'],
+              ['Firmware','I wrote the animations in Great Cow BASIC. The firmware lights one layer at a time and cycles through the layers fast enough that the eye sees all five at once.'],
+              ['Test & debug','I traced wiring, common-layer connections and timing faults across the 3D matrix until every LED responded correctly.']],
+   story:['<b>Why multiplex.</b> Driving 125 LEDs separately would need 125 pins. Wiring the 25 columns of anodes together and the 5 layers of cathodes together needs only 30 control lines. The firmware turns one layer on, sets that layer’s 25 columns, then moves to the next layer. Above roughly 60 refreshes per second the flicker disappears.',
+          '<b>Try it.</b> The inspector above runs the same idea: pick a layer to see only that layer lit, or lower the refresh rate to watch the scan slow down.'],
+   challenge:'A 3D matrix has many shared connections, so one bad joint or one timing mistake lights the wrong LEDs. I debugged the wiring layer by layer and fixed the timing in the firmware.',
+   images:[], videos:['led_cube_vid.mp4','led_cube.mp4'] },
+ { num:'06', year:'2025–2026', title:'3D-Printed Affordable Prosthetics Research', widget:5, youtube:null,
+   overview:'As an Engineering & Research Intern with Rotary Club of Burlington / NIA Tech, I worked remotely with a six-person team to find which low-cost FDM 3D-printing materials could make prosthetics in Uganda affordable and comfortable.',
+   metrics:[['14','POLYMERS ON THE RESEARCH LIST'],['TPU + PETG','OPTIMAL MATERIAL PAIR'],['8','TEST & DESIGN CRITERIA']],
+   tags:['MATERIALS ENGINEERING','FDM 3D PRINTING','BIOCOMPATIBILITY','TECHNICAL WRITING'],
+   breakdown:[['Material research','The team split a list of 14 materials, including ABS, nylon, PETG, PLA, polycarbonate, carbon fibre, PVA, polypropylene, TPU, ASA, HIPS/HDPE, TPE and resin. I took PLA and TPU, and rated each on strength, comfort, durability, and printability and cost.'],
+              ['Criteria','We planned testing around tensile strength, temperature, compression, humid environments, printing environment, stress testing, longevity and creep resistance.'],
+              ['Recommendation','TPU (Shore A 92–95) for flexible liners and PETG for rigid structural sockets. PETG is FDA-compliant, BPA-free and prints on entry-level printers.']],
+   story:['<b>Constraints.</b> The prosthetics have to be made on low-end printers common in low-income countries, so cost and printability count as much as strength. Nylon PA6 has excellent strength and fatigue resistance but costs about $49.99 CAD/kg, which works against the goal of affordable prosthetics, so the proposal rated it 6/10.',
+          '<b>My materials.</b> PLA is cheap ($12–18 CAD/kg) and easy to print but brittle and hard against skin, so I rated it 6/10 overall (comfort 3/10, printability and cost 9/10). TPU is soft and shock-absorbing and fails by stretching rather than snapping, which suits a liner against skin: 7.5/10 overall (strength 8, comfort 9, durability 7, printability and cost 6).',
+          '<b>Outcome.</b> The team’s top choices converged on TPU for the skin-contact liner and PETG (8/10) for the rigid socket. The matrix above lets you re-weight the priorities and see the ranking change.'],
+   challenge:'No single material wins every criterion. A flexible, comfortable material is not stiff enough for a socket, and a strong one hurts against skin. Splitting the design into a TPU liner and a PETG socket resolved that conflict.',
+   images:[], videos:[] }
+];
+
+/* ---------- helpers ---------- */
+const cv=(w,h)=>`<canvas width="${w}" height="${h}"></canvas>`;
+const mp=(e,c)=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};
+// run fn(dt) every frame, but only while the widget is on screen
+function run(box,fn){let vis=false,l=performance.now();new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(box);
+ (function f(n){requestAnimationFrame(f);const dt=Math.min(.05,(n-l)/1000);l=n;if(vis)fn(dt)})(l)}
+// swap a missing media file for a labelled slot
+function S(el){const w=el.closest&&el.closest('.vw');if(typeof EMBED!=='undefined'&&EMBED[el.dataset.n]&&!el.dataset.t){el.dataset.t=1;el.src=EMBED[el.dataset.n];return}const d=document.createElement('div');d.className='slot';d.textContent=MEDIA_DIR+el.dataset.n;(w||el).replaceWith(d)}
+const story=p=>`<h3 class="mono">HOW IT WORKS</h3><div class="story">${p.story.map(x=>`<p>${x}</p>`).join('')}</div><h3 class="mono">THE HARD PART</h3><div class="story"><p>${p.challenge}</p></div>`;
+const med=p=>(p.youtube?`<a class="demo" href="https://www.youtube.com/watch?v=${p.youtube}" target="_blank" rel="noopener"><span>FULL VIDEO ON YOUTUBE</span><strong><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg>View Demo</strong></a>`:'')
+ +p.videos.map(v=>`<div class="vw${/_demo\./.test(v)?' demoV':''}">${/_demo\./.test(v)?'<div class="vcap">FULL DEMO</div>':''}<video muted loop preload="metadata" playsinline disablepictureinpicture data-n="${v}" src="${MEDIA_DIR+v}" onerror="S(this)"></video><div class="vc"><button class="vp" aria-label="Play or pause">▶</button><input class="vs" type="range" min="0" max="1000" value="0" aria-label="Seek"></div></div>`).join('')
+ +p.images.map(i=>`<img loading="lazy" data-n="${i}" src="${MEDIA_DIR+i}" alt="${i}" onerror="S(this)">`).join('');
+
+/* ---------- hero wireframes (click = jump to project) ---------- */
+const ICON=[
+ '<path d="M5 50C25 50 25 15 50 15S75 55 95 20M5 62C30 62 30 28 50 28S72 66 95 32"/><circle cx="50" cy="40" r="3"/>',
+ '<rect x="5" y="5" width="90" height="60"/><path d="M5 35H40M60 35H95M50 5V25M50 45V65M72 22c-5 6 0 8 0 12 5-3 5-8 0-12z"/>',
+ '<ellipse cx="50" cy="35" rx="46" ry="30"/><ellipse cx="50" cy="35" rx="38" ry="24"/><path d="M30 38l14-10 8 4-8 12z"/>',
+ '<circle cx="50" cy="35" r="5"/><circle cx="50" cy="35" r="24" stroke-dasharray="3 3"/>'+[...Array(8)].map((_,i)=>`<rect x="${50+24*Math.cos(i*.785)-3}" y="${35+24*Math.sin(i*.785)-3}" width="6" height="6"/>`).join(''),
+ '<path d="M20 25l30-12 30 12v28L50 65 20 53zM20 25l30 12 30-12M50 37v28"/>',
+ '<path d="M30 6h40l8 24-10 34H32L22 30z"/><path d="M26 20h48M30 42h40"/>'];
+const NAMES=['Pipe Mapper','Fire-Drill','Speed Bump','Swarm Robots','LED Cube','Prosthetics'];
+/* smooth-scroll, then re-correct if lazy images shifted the layout on the way */
+function goTo(id){const el=document.getElementById(id);if(!el)return;el.scrollIntoView({behavior:'smooth'});
+ [700,1300,2200].forEach(ms=>setTimeout(()=>{if(Math.abs(el.getBoundingClientRect().top)>4)el.scrollIntoView({behavior:'auto'})},ms))}
+document.querySelectorAll('a[href^="#p"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();goTo(a.getAttribute('href').slice(1))}));
+const WF=document.createElement('div');WF.className='wfs';document.querySelector('.hero').appendChild(WF);
+NAMES.forEach((n,i)=>{const d=document.createElement('div');d.className='wf';
+ d.innerHTML=`<svg viewBox="0 0 100 70">${ICON[i]}</svg><span>0${i+1} ${n}</span>`;d.onclick=()=>goTo('p'+(i+1));WF.appendChild(d)});
+
+/* =====================================================================
+   WIDGETS
+   ===================================================================== */
+
+/* 01 — Geared LiDAR sweep & sensor-delay calibrator */
+function w1(b){
+ b.innerHTML=`<div class="split">${cv(520,560)}${cv(520,560)}</div><div class="ctl"><label>SENSOR LATENCY OFFSET <b id="lv">0</b> ms<input type="range" min="0" max="120" value="0"></label><button class="b">RESET SCAN</button><button class="b">SET 47 ms</button><span>left: live sweep · right: reconstructed wall map (blue = sweep right, light = sweep left)</span></div><div class="ro"></div>`;
+ const [A,B]=b.querySelectorAll('canvas'),a=A.getContext('2d'),c=B.getContext('2d'),sl=b.querySelector('input'),[bt1,bt2]=b.querySelectorAll('button'),ro=b.querySelector('.ro'),lv=b.querySelector('#lv');
+ const D=.047,Y=11,hw=.45,cx=y=>.8*Math.sin(.6*y)+.3*Math.sin(1.5*y),F=1.2,phi=t=>1.4*Math.sin(2*Math.PI*F*t);
+ const wl=[],wr=[];
+ for(let y=-.5;y<=Y+1;y+=.05){const dx=(cx(y+.01)-cx(y-.01))/.02,n=Math.hypot(dx,1);wl.push([cx(y)-hw/n,y+hw*dx/n]);wr.push([cx(y)+hw/n,y-hw*dx/n])}
+ const ray=(ox,oy,an)=>{const dx=Math.cos(an),dy=Math.sin(an);let m=1.3;
+  for(const w of[wl,wr])for(let i=0;i<w.length-1;i++){const[x1,y1]=w[i],[x2,y2]=w[i+1],ex=x2-x1,ey=y2-y1,den=dx*ey-dy*ex;if(!den)continue;
+   const t=((x1-ox)*ey-(y1-oy)*ex)/den,u=((x1-ox)*dy-(y1-oy)*dx)/den;if(t>0&&u>=0&&u<=1&&t<m)m=t}return m};
+ let t=0,y=0,recs=[],acc=0;
+ const reset=()=>{t=0;y=0;recs=[]};bt1.onclick=reset;bt2.onclick=()=>sl.value=47;
+ run(b,dt=>{
+  acc+=dt;while(acc>1/240){acc-=1/240;if(y<Y){t+=1/240;y+=.45/240;const H=Math.atan2(1,(cx(y+.01)-cx(y-.01))/.02),x=cx(y);
+    recs.push({x,y,H,d:ray(x,y,H+phi(t-D)),t,s:Math.cos(2*Math.PI*F*t)>0})}}
+  const L=sl.value/1000;lv.textContent=sl.value;
+  const pt=r=>[r.x+r.d*Math.cos(r.H+phi(r.t-L)),r.y+r.d*Math.sin(r.H+phi(r.t-L))];
+  // left: robot-centred live view
+  a.fillStyle='#080a0d';a.fillRect(0,0,520,560);const s=44,ry=y,X=p=>260+p[0]*s,Yy=p=>420-(p[1]-ry)*s;
+  a.strokeStyle='#2a3342';a.lineWidth=2;[wl,wr].forEach(w=>{a.beginPath();w.forEach((p,i)=>i?a.lineTo(X(p),Yy(p)):a.moveTo(X(p),Yy(p)));a.stroke()});
+  a.fillStyle='#3B82F6';recs.slice(-500).forEach(r=>{if(r.d<1.25){const p=pt(r);a.fillRect(X(p)-1,Yy(p)-1,2.5,2.5)}});
+  const H=Math.atan2(1,(cx(y+.01)-cx(y-.01))/.02),rx=260+cx(y)*s;
+  a.strokeStyle='#00A3FF55';a.beginPath();a.moveTo(rx,420);const an=H+phi(t-D);a.lineTo(rx+Math.cos(an)*60,420-Math.sin(an)*60);a.stroke();
+  a.save();a.translate(rx,420);a.rotate(-(H-Math.PI/2));a.strokeStyle='#00A3FF';a.strokeRect(-10,-14,20,28);a.restore();
+  // right: full reconstructed map
+  c.fillStyle='#080a0d';c.fillRect(0,0,520,560);const s2=41;
+  recs.forEach(r=>{if(r.d<1.25){const p=pt(r);c.fillStyle=r.s?'#3B82F6':'#8fd3ff';c.fillRect(260+p[0]*s2-1,545-(p[1]+1)*s2,2,2)}});
+  const off=Math.abs(sl.value-47);
+  ro.innerHTML=`<span>TRUE DELAY 47 ms</span><span>CAL OFFSET ${sl.value} ms</span><span>RESIDUAL ${off} ms</span><span>${off<=3?'WALLS LOCKED':'WALLS SKEWED'}</span><span>POINTS ${recs.length}</span><span>${y>=Y?'SCAN COMPLETE':'SCANNING'}</span>`});
+}
+
+/* 02 — 4-room maze, doorway IR screening & priority interlock */
+function w2(b){
+ b.innerHTML=`${cv(640,440)}<div class="ctl"><button class="b">RUN MISSION</button><button class="b">CLEAR</button><span>click anywhere inside a room → place (or drag) the flame</span></div><div class="ro"></div>`;
+ const C=b.querySelector('canvas'),g=C.getContext('2d'),[bRun,bClr]=b.querySelectorAll('button'),ro=b.querySelector('.ro');
+ const rooms=[[15,150,135,140],[250,15,140,95],[490,150,135,140],[250,330,140,95]],// W,N,E,S
+  door=[[170,220],[320,130],[470,220],[320,310]],dv=[[-1,0],[0,-1],[1,0],[0,1]],DU=[90,330,570,810],L=960;
+ const pos=u=>u<180?[170,310-u]:u<480?[170+u-180,130]:u<660?[470,130+u-480]:[470-(u-660),310];
+ let st='IDLE',u=0,cand=-1,lit=false,pits=[],done=[],saved=0,tm=0,cur=0,dep=0,rev0=0,fx=0,fp=[0,0],eu=[1,0],eL=60,fdrag=false;
+ bRun.onclick=()=>{st='DRIVE';u=0;done=[];saved=0;lit=cand>=0;pits.forEach(p=>p.av=false)};
+ bClr.onclick=()=>{st='IDLE';u=0;cand=-1;lit=false;pits=[];saved=0;done=[]};
+ const place=(x,y,ri)=>{const r=rooms[ri];cand=ri;lit=true;fp=[Math.min(r[0]+r[2]-14,Math.max(r[0]+14,x)),Math.min(r[1]+r[3]-14,Math.max(r[1]+14,y))]};
+ C.onpointermove=e=>{if(fdrag){const[x,y]=mp(e,C);place(x,y,cand)}};C.onpointerup=()=>fdrag=false;
+ C.onpointerdown=e=>{const[x,y]=mp(e,C),ri=rooms.findIndex(r=>x>r[0]&&x<r[0]+r[2]&&y>r[1]&&y<r[1]+r[3]);
+  if(ri>=0){place(x,y,ri);fdrag=true;C.setPointerCapture(e.pointerId);return}
+  };
+ const hdg=u=>{const p=pos(u),q=pos(u+2);return Math.atan2(q[1]-p[1],q[0]-p[0])};
+ run(b,dt=>{
+  let ir='4.9 V (IDLE)',fl='3.1 V (BLACK)',stx=st;
+  if(st==='DRIVE'){u+=130*dt;
+   
+   for(let k=0;k<4;k++)if(!done[k]&&u>=DU[k]){u=DU[k];st='SCAN';tm=0;cur=k;break}
+   if(u>=L){st='NONE'}}
+  else if(st==='SCAN'){tm+=dt;if(tm>.9){if(lit&&cand===cur){st='ENTER';dep=0;const dx=fp[0]-door[cur][0],dy=fp[1]-door[cur][1],dl=Math.hypot(dx,dy)||1;eu=[dx/dl,dy/dl];eL=Math.max(12,dl-42)}else{saved+=15;done[cur]=true;st='DRIVE'}}}
+  else if(st==='ENTER'){dep+=90*dt;if(dep>=eL){dep=eL;st='FIRE';tm=0}}
+  else if(st==='FIRE'){tm+=dt;fx+=dt;if(tm>1.8){lit=false;st='OUT'}}
+  else if(st==='REV'){tm+=dt;if(tm>.4&&tm<.9)u-=60*dt;if(tm>1.3){u=Math.max(u,rev0);st='DRIVE'}}
+  if(st==='SCAN'||st==='ENTER'||st==='FIRE'){ir=lit&&cand===cur?'1.1 V (FLAME)':'4.9 V (CLEAR)'}
+  if(st==='REV')fl='0.5 V (WHITE LINE: HARD STOP)';
+  // draw
+  g.fillStyle='#080a0d';g.fillRect(0,0,640,440);g.strokeStyle='#3B82F6';g.lineWidth=2;
+  rooms.forEach(r=>g.strokeRect(...r));g.strokeRect(150,110,340,220);g.strokeRect(190,150,260,140);
+  g.strokeStyle='#080a0d';g.lineWidth=4;g.beginPath();g.moveTo(150,200);g.lineTo(150,240);g.moveTo(300,110);g.lineTo(340,110);g.moveTo(490,200);g.lineTo(490,240);g.moveTo(300,330);g.lineTo(340,330);g.stroke();
+  pits.forEach(p=>{const a=pos(p.u),q=pos(p.u+3),n=Math.atan2(q[1]-a[1],q[0]-a[0])+Math.PI/2;g.strokeStyle='#fff';g.lineWidth=4;g.beginPath();g.moveTo(a[0]-Math.cos(n)*18,a[1]-Math.sin(n)*18);g.lineTo(a[0]+Math.cos(n)*18,a[1]+Math.sin(n)*18);g.stroke()});
+  if(lit&&cand>=0){const T=performance.now(),fl=Math.sin(T/70)*2+Math.sin(T/43)*1.5,[X,Y]=fp;
+   const gr=g.createRadialGradient(X,Y,2,X,Y,34);gr.addColorStop(0,'#ff8a2a66');gr.addColorStop(1,'#ff8a2a00');g.fillStyle=gr;g.beginPath();g.arc(X,Y,34,0,7);g.fill();
+   g.fillStyle='#ff6a1a';g.beginPath();g.moveTo(X,Y-20-fl);g.bezierCurveTo(X+14,Y-6,X+12,Y+10,X,Y+11);g.bezierCurveTo(X-12,Y+10,X-14,Y-6,X,Y-20-fl);g.fill();
+   g.fillStyle='#ffc247';g.beginPath();g.moveTo(X,Y-11-fl*.6);g.bezierCurveTo(X+8,Y-2,X+7,Y+8,X,Y+9);g.bezierCurveTo(X-7,Y+8,X-8,Y-2,X,Y-11-fl*.6);g.fill();
+   g.fillStyle='#fff3c4';g.beginPath();g.ellipse(X,Y+3,3,5,0,0,7);g.fill();
+   g.fillStyle='#e8ecf1';g.fillRect(X-4,Y+11,8,9)}
+  let p=pos(u),h=hdg(u);
+  if(st==='ENTER'||st==='FIRE'||st==='OUT'){p=[door[cur][0]+eu[0]*Math.min(dep,eL),door[cur][1]+eu[1]*Math.min(dep,eL)];h=Math.atan2(eu[1],eu[0])}
+  if(st==='SCAN'){const sw=Math.sin(tm*14)*.45,d=Math.atan2(dv[cur][1],dv[cur][0]);g.fillStyle='#00A3FF30';g.beginPath();g.moveTo(...door[cur]);g.arc(door[cur][0],door[cur][1],120,d-.45+sw,d+.45+sw);g.fill();p=door[cur];h=d}
+  if(st==='FIRE'){g.fillStyle='#8fd3ff88';for(let i=0;i<14;i++){const f=(fx*3+i/14)%1;g.fillRect(p[0]+eu[0]*(12+f*28)+(Math.random()-.5)*10,p[1]+eu[1]*(12+f*28)+(Math.random()-.5)*10,3,3)}}
+  g.save();g.translate(p[0],p[1]);g.rotate(h);g.strokeStyle='#00A3FF';g.lineWidth=2;g.strokeRect(-9,-9,18,18);g.beginPath();g.moveTo(9,0);g.lineTo(15,0);g.stroke();g.restore();
+  const names={IDLE:'IDLE',DRIVE:'RIGHT-WALL FOLLOW',SCAN:'DOORWAY IR SWEEP',ENTER:'ENTER ROOM',FIRE:'TIP120 BLOWER ON',OUT:'FLAME EXTINGUISHED',REV:'FLOOR HAZARD: REVERSE',NONE:'NO FLAME FOUND'};
+  ro.innerHTML=`<span>STATE ${names[st]}</span><span>QSD123 IR ${ir}</span><span>TIME SAVED +${saved}s</span>`});
+}
+
+/* 03 — 38 kHz IR radar & ring boundary physics */
+function w3(b){
+ b.innerHTML=`${cv(520,520)}<div class="ctl"><button class="b on">AUTONOMOUS OPPONENT</button><span>drag the opponent anywhere (even out of the ring)</span></div><div class="ro"></div>`;
+ const[C]=b.querySelectorAll('canvas'),g=C.getContext('2d'),tg=b.querySelector('button'),ro=b.querySelector('.ro');
+ const cx=260,cy=260,R=230,Wd=22;let auto=true,drag=false,bot={x:260,y:380,a:-1.57,m:'search',t:0},op={x:260,y:130,vx:0,vy:0,w:0},out=0,ph=0,wins=0,pt=0;
+ tg.onclick=()=>{auto=!auto;tg.classList.toggle('on',auto)};
+ C.onpointerdown=e=>{const[x,y]=mp(e,C);if(Math.hypot(x-op.x,y-op.y)<34){drag=true;C.setPointerCapture(e.pointerId)}};
+ C.onpointermove=e=>{if(drag){const[x,y]=mp(e,C);op.x=x;op.y=y;op.vx=op.vy=0}};C.onpointerup=()=>drag=false;
+ run(b,dt=>{
+  const nose=[bot.x+Math.cos(bot.a)*20,bot.y+Math.sin(bot.a)*20],dn=Math.hypot(nose[0]-cx,nose[1]-cy);
+  let ad=Math.atan2(op.y-bot.y,op.x-bot.x)-bot.a;ad=Math.atan2(Math.sin(ad),Math.cos(ad));const dist=Math.hypot(op.x-bot.x,op.y-bot.y);
+  const lock=Math.abs(ad)<.32&&dist<230&&!out,edge=dn>R-Wd,contact=lock&&!drag&&bot.m==='search'||lock&&!drag&&bot.m==='push'?Math.hypot(nose[0]-op.x,nose[1]-op.y)<40:false;
+  if(edge&&bot.m!=='rev'){bot.m='rev';bot.t=.5}
+  if(bot.m==='rev'){bot.t-=dt;bot.x-=Math.cos(bot.a)*110*dt;bot.y-=Math.sin(bot.a)*110*dt;if(bot.t<=0){bot.m='pivot';bot.t=.55}}
+  else if(bot.m==='pivot'){bot.t-=dt;bot.a+=4.2*dt;if(bot.t<=0)bot.m='search'}
+  else if(lock){const sp=contact?105:140;bot.x+=Math.cos(bot.a)*sp*dt;bot.y+=Math.sin(bot.a)*sp*dt;bot.a+=ad*3*dt}
+  else{bot.a+=1.7*dt;bot.x+=Math.cos(bot.a)*28*dt;bot.y+=Math.sin(bot.a)*28*dt}
+  pt=Math.max(0,pt-dt);
+  if(contact){pt=.6;const k=Math.min(1,dt*14),tx=bot.x+Math.cos(bot.a)*48,ty=bot.y+Math.sin(bot.a)*48;op.x+=(tx-op.x)*k;op.y+=(ty-op.y)*k;op.vx=op.vy=0;op.w=1.2}
+  if(!drag&&!contact){if(auto&&!out){op.w-=dt;if(op.w<=0){const a=Math.random()*6.28;op.vx=Math.cos(a)*45;op.vy=Math.sin(a)*45;op.w=1.4}
+    if(Math.hypot(op.x-cx,op.y-cy)>R-60){op.vx=(cx-op.x)*.4;op.vy=(cy-op.y)*.4}}
+   else{op.vx*=1-1.5*dt;op.vy*=1-1.5*dt}op.x+=op.vx*dt;op.y+=op.vy*dt}
+  if(Math.hypot(op.x-cx,op.y-cy)>R-8&&!drag&&!out){out=1.4;if(pt>0)wins++;const oa=Math.atan2(op.y-cy,op.x-cx);op.vx=Math.cos(oa)*170;op.vy=Math.sin(oa)*170}
+  if(out>0){out-=dt;if(out<=0){out=0;op.x=cx+(Math.random()-.5)*160;op.y=cy+(Math.random()-.5)*160;op.vx=op.vy=0}}
+  g.fillStyle='#080a0d';g.fillRect(0,0,520,520);g.fillStyle='#e8ecf1';g.beginPath();g.arc(cx,cy,R,0,7);g.fill();g.fillStyle='#14171c';g.beginPath();g.arc(cx,cy,R-Wd,0,7);g.fill();
+  if(!out||drag){g.fillStyle=lock?'#00A3FF55':'#00A3FF1c';g.beginPath();g.moveTo(bot.x,bot.y);g.arc(bot.x,bot.y,230,bot.a-.32,bot.a+.32);g.fill()}
+  const rob=(x,y,a,col)=>{g.save();g.translate(x,y);g.rotate(a);g.strokeStyle=col;g.lineWidth=2;g.strokeRect(-20,-18,40,36);g.beginPath();g.moveTo(20,-18);g.lineTo(26,0);g.lineTo(20,18);g.stroke();g.restore()};
+  rob(bot.x,bot.y,bot.a,'#3B82F6');g.globalAlpha=out>0?Math.max(0,out/1.4):1;rob(op.x,op.y,(contact||pt>0)&&!out?Math.atan2(bot.y-op.y,bot.x-op.x):Math.atan2(op.vy,op.vx||1),'#ff7a59');g.globalAlpha=1;
+  g.fillStyle='#00A3FF';g.fillText('SPEED BUMP',bot.x-26,bot.y+34);
+  const pv=edge?.7:2.4;
+  ro.innerHTML=`<span>TSSP4038 ${lock?'0.4 V [DIGITAL 0: TARGET LOCK]':'5.0 V [IDLE]'}</span><span>PHOTOTRANSISTOR ${edge||bot.m==='rev'?'<0.8 V [DIGITAL 0: REVERSE & PIVOT]':'>1.8 V [BLACK]'}</span><span>${out?'OPPONENT PUSHED OUT OF RING':contact?'PUSHING OPPONENT':bot.m==='search'&&!lock?'SEARCHING':lock?'CHARGING':'EDGE RECOVERY'}</span><span>RING-OUTS ${wins}</span>`});
+}
+
+/* 04 — 9-robot swarm kinematic controller */
+function w4(b){
+ b.innerHTML=`${cv(720,440)}<div class="ctl"><button class="b on">CIRCLE + FOLLOW</button><button class="b">FORMATION TIGHTENING</button><button class="b">SINGLE-FILE CHAIN</button><button class="b">FIGURE-8 AUTO-PILOT</button></div><div class="ctl"><label>FORMATION RADIUS R <input type="range" min="40" max="160" value="100"></label><label>P-GAIN (high = jitter) <input type="range" min="1" max="140" value="14"></label><span>drag the leader · click arena to drop a waypoint</span></div><div class="ro"></div>`;
+ const C=b.querySelector('canvas'),g=C.getContext('2d'),bs=[...b.querySelectorAll('button')],[sR,sK]=b.querySelectorAll('input'),ro=b.querySelector('.ro');
+ let mode=0,auto=false,wp=null,drag=false,off=0,t=0;const rb=[...Array(9)].map((_,i)=>({x:2+.5*i%3*1.2+.4,y:1.5+Math.floor(i/3)*.6,vx:0,vy:0}));
+ rb.forEach((r,i)=>{r.x=1+(i%3)*.6;r.y=1.4+Math.floor(i/3)*.6});
+ bs.forEach((x,i)=>x.onclick=()=>{if(i<3){mode=i;bs.slice(0,3).forEach((y,j)=>y.classList.toggle('on',j===i))}else{auto=!auto;x.classList.toggle('on',auto);wp=null}});
+ C.onpointerdown=e=>{const[x,y]=mp(e,C),L=rb[0];if(Math.hypot(x/100-L.x,y/100-L.y)<.3){drag=true;C.setPointerCapture(e.pointerId)}else{wp=[x/100,y/100];auto=false;bs[3].classList.remove('on')}};
+ C.onpointermove=e=>{if(drag){const[x,y]=mp(e,C);rb[0].x=x/100;rb[0].y=y/100;rb[0].vx=rb[0].vy=0;wp=null}};C.onpointerup=()=>drag=false;
+ run(b,dt=>{t+=dt;off+=.7*dt;const Kp=+sK.value,Kd=4,Rm=sR.value/100,L=rb[0];
+  if(auto)wp=[3.6+2.4*Math.sin(.5*t),2.2+1.2*Math.sin(t)];
+  const tg=[];let err=0;
+  for(let i=1;i<9;i++){let T;if(mode===0){const th=off+2*Math.PI*(i-1)/8;T=[L.x+Rm*Math.cos(th),L.y+Rm*Math.sin(th)]}
+   else if(mode===1){const th=off*.3+2*Math.PI*(i-1)/8,rr=Rm*(.55+.45*Math.cos(t*.8));T=[L.x+rr*Math.cos(th),L.y+rr*Math.sin(th)]}
+   else{const p=rb[i-1],r=rb[i],d=Math.hypot(r.x-p.x,r.y-p.y)||1;T=[p.x+(r.x-p.x)/d*.45,p.y+(r.y-p.y)/d*.45]}
+   tg[i]=T;err+=Math.hypot(rb[i].x-T[0],rb[i].y-T[1])}
+  rb.forEach((r,i)=>{if(i===0&&drag)return;let ax,ay;
+   if(i===0){ax=wp?6*(wp[0]-r.x)-4*r.vx:-4*r.vx;ay=wp?6*(wp[1]-r.y)-4*r.vy:-4*r.vy}else{ax=Kp*(tg[i][0]-r.x)-Kd*r.vx;ay=Kp*(tg[i][1]-r.y)-Kd*r.vy}
+   rb.forEach((q,j)=>{if(j!==i){const dx=r.x-q.x,dy=r.y-q.y,d=Math.hypot(dx,dy);if(d<.4&&d>0){ax+=25*(.4-d)*dx/d;ay+=25*(.4-d)*dy/d}}});
+   r.vx+=ax*dt;r.vy+=ay*dt;const v=Math.hypot(r.vx,r.vy);if(v>2.2){r.vx*=2.2/v;r.vy*=2.2/v}
+   r.x=Math.min(7.1,Math.max(.1,r.x+r.vx*dt));r.y=Math.min(4.3,Math.max(.1,r.y+r.vy*dt))});
+  g.fillStyle='#080a0d';g.fillRect(0,0,720,440);g.strokeStyle='#1a2330';g.lineWidth=1;for(let i=0;i<=720;i+=50){g.beginPath();g.moveTo(i,0);g.lineTo(i,440);g.moveTo(0,i);g.lineTo(720,i);g.stroke()}
+  if(mode<2){g.strokeStyle='#3B82F644';g.setLineDash([4,4]);g.beginPath();g.arc(L.x*100,L.y*100,Rm*100*(mode?.55+.45*Math.cos(t*.8):1),0,7);g.stroke();g.setLineDash([])}
+  if(wp){g.strokeStyle='#ff7a59';g.beginPath();g.moveTo(wp[0]*100-6,wp[1]*100);g.lineTo(wp[0]*100+6,wp[1]*100);g.moveTo(wp[0]*100,wp[1]*100-6);g.lineTo(wp[0]*100,wp[1]*100+6);g.stroke()}
+  rb.forEach((r,i)=>{g.save();g.translate(r.x*100,r.y*100);g.rotate(Math.atan2(r.vy,r.vx||.001));g.strokeStyle=i?'#3B82F6':'#00A3FF';g.fillStyle=i?'#3B82F622':'#00A3FF';g.lineWidth=2;g.beginPath();g.rect(-10,-8,20,16);g.fill();g.stroke();g.beginPath();g.moveTo(10,0);g.lineTo(16,0);g.stroke();g.restore()});
+  ro.innerHTML=`<span>LEADER (${L.x.toFixed(2)}, ${L.y.toFixed(2)}) m</span><span>RADIUS ${Rm.toFixed(2)} m</span><span>MEAN FORMATION ERROR ${(err/8*100).toFixed(1)} cm</span><span>Kp ${Kp}</span>`});
+}
+
+/* 05 — rotatable 3D LED matrix & layer-multiplexing inspector */
+function w5(b){
+ b.innerHTML=`${cv(640,440)}<div class="ctl" id="pb"></div><div class="ctl" id="lb"></div><div class="ctl"><label>MULTIPLEX REFRESH <b id="hz">60</b> Hz<input type="range" min="5" max="120" value="60"></label><span>drag to orbit · below 30 Hz = slow-motion strobe · 30+ Hz = persistence of vision</span></div><div class="ro"></div>`;
+ const C=b.querySelector('canvas'),g=C.getContext('2d'),sl=b.querySelector('input'),ro=b.querySelector('.ro');
+ const PAT=[['DIGITAL RAIN',(x,y,z,t)=>z===4-((Math.floor(t*4)+(x*7+y*3))%5)],['3D SINE WAVE',(x,y,z,t)=>z===Math.round(2+1.9*Math.sin(x*.9+t*3)*Math.cos(y*.9-t*2))],
+  ['WIREFRAME MORPH',(x,y,z,t)=>{const r=Math.round(1+Math.abs(Math.sin(t*.8))*1.4),e=[x,y,z].map(v=>Math.abs(v-2));return Math.max(...e)===r&&e.filter(v=>v===r).length>=2}],['LAYER SWEEP',(x,y,z,t)=>z===Math.floor(t*3)%5]];
+ let pat=0,iso=-1,yaw=.7,pit=.5,t=0,dr=null;
+ const pb=b.querySelector('#pb'),lb=b.querySelector('#lb');
+ PAT.forEach((p,i)=>{const e=document.createElement('button');e.className='b'+(i?'':' on');e.textContent=p[0];e.onclick=()=>{pat=i;[...pb.children].forEach((c,j)=>c.classList.toggle('on',j===i))};pb.appendChild(e)});
+ ['ALL LAYERS','LAYER 0','LAYER 1','LAYER 2','LAYER 3','LAYER 4'].forEach((n,i)=>{const e=document.createElement('button');e.className='b'+(i?'':' on');e.textContent=n;e.onclick=()=>{iso=i-1;[...lb.children].forEach((c,j)=>c.classList.toggle('on',j===i))};lb.appendChild(e)});
+ C.onpointerdown=e=>{dr=[e.clientX,e.clientY];C.setPointerCapture(e.pointerId)};C.onpointerup=()=>dr=null;
+ C.onpointermove=e=>{if(dr){yaw+=(e.clientX-dr[0])*.01;pit=Math.max(-1.2,Math.min(1.4,pit+(e.clientY-dr[1])*.01));dr=[e.clientX,e.clientY]}};
+ run(b,dt=>{t+=dt;const f=+sl.value;b.querySelector('#hz').textContent=f;g.fillStyle='#080a0d';g.fillRect(0,0,640,440);
+  const slow=f<30,cur=slow?Math.floor(t*f)%5:-1,k=slow?Math.max(0,(30-f)/10)+.6:0,S=44,
+   P=(X,Y,Z)=>{const x1=X*Math.cos(yaw)-Y*Math.sin(yaw),y1=X*Math.sin(yaw)+Y*Math.cos(yaw),ys=Z*Math.cos(pit)-y1*Math.sin(pit),d=y1*Math.cos(pit)+Z*Math.sin(pit),s=1/(1-d/16);return[320+x1*S*s,205-ys*S*s,s,d]};
+  const poly=(pts,fill,stroke)=>{g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();if(fill){g.fillStyle=fill;g.fill()}if(stroke){g.strokeStyle=stroke;g.lineWidth=1;g.stroke()}};
+  const zb=-2.7,B=3;poly([P(-B,-B,zb),P(B,-B,zb),P(B,B,zb),P(-B,B,zb)],'#0e1622','#2a3f63');
+  for(let x=0;x<5;x++)for(let y=0;y<5;y++){const a=P(x-2,y-2,zb),c=P(x-2,y-2,2);g.strokeStyle='#18243a';g.lineWidth=1;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(c[0],c[1]);g.stroke()}
+  const lay=z=>{const Z=z-2,e=2.45;poly([P(-e,-e,Z),P(e,-e,Z),P(e,e,Z),P(-e,e,Z)],(iso<0?z===cur:z===iso)?'rgba(0,163,255,.10)':null,(iso<0&&z===cur)||z===iso?'#00A3FF99':'#1c2a42')};
+  for(let z=0;z<5;z++)lay(z);
+  const pts=[];
+  for(let x=0;x<5;x++)for(let y=0;y<5;y++)for(let z=0;z<5;z++){
+   const on=PAT[pat][1](x,y,z,t);let br=on?(slow?Math.exp(-((cur-z+5)%5)*k):1):0;if(iso>=0)br=z===iso?(on?1:0):0;
+   const q=P(x-2,y-2,z-2);pts.push([q[3],q[0],q[1],br,q[2]])}
+  pts.sort((a,c)=>a[0]-c[0]).forEach(p=>{g.fillStyle='#2b3c58';g.beginPath();g.arc(p[1],p[2],1.8*p[4],0,7);g.fill();
+   if(p[3]>.04){const r=16*p[4],gr=g.createRadialGradient(p[1],p[2],0,p[1],p[2],r);gr.addColorStop(0,`rgba(120,210,255,${.55*p[3]})`);gr.addColorStop(1,'rgba(0,163,255,0)');g.fillStyle=gr;g.beginPath();g.arc(p[1],p[2],r,0,7);g.fill();
+    g.fillStyle=`rgba(210,240,255,${.4+.6*p[3]})`;g.beginPath();g.arc(p[1],p[2],3.4*p[4],0,7);g.fill()}});
+  const rt=iso>=0?`<span>LAYER ${iso} CATHODE PLANE: SINK ON</span><span>25 ANODE COLUMNS DRIVEN</span><span>OTHER 4 LAYERS: OFF</span>`:`<span>${slow?'SCANNING LAYER '+cur+' OF 0–4':'SCANNING LAYERS 0–4 AT '+f+' Hz'}</span><span>EACH LAYER ON 20% DUTY</span><span>${slow?'STROBE VISIBLE':'PERSISTENCE OF VISION: SOLID 3D IMAGE'}</span>`;if(rt!==ro._t){ro._t=rt;ro.innerHTML=rt}});
+}
+
+/* 06 — prosthetic polymer trade-off matrix */
+function w6(b){
+ // relative 0–10 ratings: [comfort/flex, structural, low-cost printer compat., heat/humidity].
+ const M=[['TPU',9,5,6,5],['PETG',4,8,9,7],['ASA',3,7,6,9],['Nylon PA6',5,9,4,4],['Polycarbonate',2,9,3,8],['Carbon Fiber',1,10,3,7],['PLA',3,6,9,2],['PP',6,5,3,6],['HDPE',6,4,3,7]];
+ const PR={TPU:'7.5/10',PETG:'8/10','Nylon PA6':'6/10',PLA:'6/10',Polycarbonate:'5/10','Carbon Fiber':'7/10'};
+ const K=['Skin comfort / flex','Structural load','Low-cost printer compat.','Heat / humidity resistance'],D=[[2,9,7,6],[10,2,6,4]];
+ b.innerHTML=`<div class="ctl"><button class="b on">SOCKET SHELL</button><button class="b">INNER LINER</button></div><div class="ctl">${K.map((k,i)=>`<label>${k.toUpperCase()}<input type="range" min="0" max="10" value="0"></label>`).join('')}</div><div id="bars"></div><div class="ro"></div>`;
+ const bt=b.querySelectorAll('button'),sl=[...b.querySelectorAll('input')],bars=b.querySelector('#bars'),ro=b.querySelector('.ro');
+ const draw=()=>{const w=sl.map(s=>+s.value),sw=w.reduce((a,c)=>a+c,0)||1,S=M.map(m=>[m[0],m.slice(1).reduce((a,v,i)=>a+v*w[i],0)/sw]).sort((a,c)=>c[1]-a[1]);
+  bars.innerHTML=S.map((s,i)=>`<div class="bar2${i?'':' top'}"><span>${s[0]}</span><div><i style="width:${s[1]*10}%"></i></div><span>${s[1].toFixed(1)}</span></div>`).join('');
+  ro.innerHTML=`<span>TOP PICK: ${S[0][0]}</span><span>RUNNER-UP: ${S[1][0]}</span><span>TEAM PROPOSAL RATING: ${PR[S[0][0]]||'not rated'}</span>`};
+ const set=i=>{bt.forEach((x,j)=>x.classList.toggle('on',j===i));sl.forEach((s,j)=>s.value=D[i][j]);draw()};
+ bt.forEach((x,i)=>x.onclick=()=>set(i));sl.forEach(s=>s.oninput=draw);set(0);
+}
+
+/* ---------- isometric wireframe models (one per project) ---------- */
+const O=[200,190],I=(x,y,z)=>[O[0]+(x-y)*.866,O[1]+(x+y)*.5-z],f1=n=>n.toFixed(1);
+const L=(a,b,c='l')=>{const p=I(...a),q=I(...b);return `<line class="${c}" x1="${f1(p[0])}" y1="${f1(p[1])}" x2="${f1(q[0])}" y2="${f1(q[1])}"/>`};
+const PL=(pts,c='l',close=true)=>`<${close?'polygon':'polyline'} class="${c}" points="${pts.map(p=>I(...p).map(f1).join(',')).join(' ')}"/>`;
+const RING=(c,u,v,r,k='l',n=40)=>PL([...Array(n)].map((_,j)=>{const t=j/n*6.2832;return[0,1,2].map(i=>c[i]+r*(Math.cos(t)*u[i]+Math.sin(t)*v[i]))}),k);
+const HR=(x,y,z,r,k)=>RING([x,y,z],[1,0,0],[0,1,0],r,k),WR=(x,y,z,r,k)=>RING([x,y,z],[1,0,0],[0,0,1],r,k);
+const BOX=(x,y,z,w,d,h,c='l')=>{const v=[[x,y,z],[x+w,y,z],[x+w,y+d,z],[x,y+d,z],[x,y,z+h],[x+w,y,z+h],[x+w,y+d,z+h],[x,y+d,z+h]];
+ return [[1,2],[2,3],[4,5],[5,6],[6,7],[7,4],[1,5],[2,6],[3,7]].map(e=>L(v[e[0]],v[e[1]],c)).join('')+[[0,1],[0,3],[0,4]].map(e=>L(v[e[0]],v[e[1]],'h')).join('')};
+const CYL=(x,y,z,r,h,c='l')=>HR(x,y,z,r,'h')+HR(x,y,z+h,r,c)+L([x+r*.7071,y-r*.7071,z],[x+r*.7071,y-r*.7071,z+h],c)+L([x-r*.7071,y+r*.7071,z],[x-r*.7071,y+r*.7071,z+h],c);
+const PRISM=(pr,y0,y1,c='l')=>PL(pr.map(p=>[p[0],y0,p[1]]),'h')+PL(pr.map(p=>[p[0],y1,p[1]]),c)+pr.map(p=>L([p[0],y0,p[1]],[p[0],y1,p[1]],c)).join('');
+const GEAR=(x,y,z,r1,r2,n,c='c')=>{const pts=[];for(let k=0;k<n;k++){const a=k/n*6.2832,s=6.2832/n;[[r1,0],[r2,.2],[r2,.5],[r1,.7]].forEach(([r,o])=>pts.push([x+r*Math.cos(a+o*s),y+r*Math.sin(a+o*s),z]))}return PL(pts,c)};
+const GRID=()=>{let s='';for(let i=-100;i<=100;i+=25)s+=L([i,-100,0],[i,100,0],'g')+L([-100,i,0],[100,i,0],'g');return s};
+const SVG=(body,label)=>`<svg class="isoSvg" viewBox="0 0 400 300" role="img" aria-label="${label}">${GRID()}${body}</svg>`;
+const ISOS=[
+ // 01 pipe mapper: robot with geared sweep sensor in a curved tunnel
+ ()=>{let s='';const wy=[];for(let y=-100;y<=100;y+=10)wy.push(y);
+  [-1,1].forEach(sd=>{const pts=wy.map(y=>[sd*44+14*Math.sin(y/28),y,0]),top=pts.map(p=>[p[0],p[1],26]);s+=PL(pts,'l',false)+PL(top,'l',false);pts.forEach((p,i)=>{if(i%3==0)s+=L(p,top[i],'g2')})});
+  s+=BOX(-20,-32,8,40,64,14);[[-20,-20],[-20,20],[20,-20],[20,20]].forEach(([x,y])=>s+=WR(x,y,10,9,x<0?'h':'l'));
+  s+=CYL(0,0,22,9,5,'l')+GEAR(0,0,32,10,14,10)+BOX(-5,-46,26,10,14,8,'a');
+  for(let a=-.7;a<=.71;a+=.35)s+=L([0,-44,30],[Math.sin(a)*80,-44-Math.cos(a)*80+20,30],'dash');
+  s+=PL([...Array(11)].map((_,j)=>{const a=-.7+j*.14;return[Math.sin(a)*80,-44-Math.cos(a)*80+20,30]}),'a',false);return SVG(s,'Isometric wireframe of the pipe-mapping robot')},
+ // 02 fire-drill: 3-tier chassis, blower fan, candle
+ ()=>{let s='';[[-90,-30,0,90,10,2],[-90,50,0,10,50,2]].forEach(w=>s+=BOX(...[w[0],w[1],0,w[3],w[4],22],'g2'));
+  s+=BOX(-60,10,0,6,60,22,'g2')+BOX(-60,10,0,70,6,22,'g2');
+  [14,44,74].forEach((z,i)=>s+=BOX(-28,-28,z,56,56,4,i==2?'c':'l'));
+  [[-24,-24],[24,-24],[-24,24],[24,24]].forEach(([x,y])=>s+=L([x,y,18],[x,y,74],'l'));
+  [-1,1].forEach(sd=>s+=WR(sd*32,0,10,10,sd<0?'h':'l'));
+  s+=CYL(0,0,78,16,10,'c')+HR(0,0,88,9,'c')+BOX(-8,-40,50,16,12,10,'a')+BOX(-12,-36,20,24,8,10,'l');
+  s+=CYL(78,52,0,5,10,'l')+PL([[78,52,10],[84,52,18],[78,52,30],[72,52,18]],'a');
+  s+=L([20,0,84],[72,48,24],'dash');return SVG(s,'Isometric wireframe of the firefighter robot')},
+ // 03 sumo: wedge robot on a dohyo ring
+ ()=>{let s=HR(0,0,0,96,'w')+HR(0,0,0,84,'l')+HR(0,0,0,86,'g2');
+  s+=PRISM([[-28,0],[38,0],[38,3],[-8,22],[-28,22]],-24,24);
+  [-1,1].forEach(sd=>s+=WR(-16,sd*28,9,9,sd<0?'h':'l'));
+  s+=BOX(30,-8,2,6,16,5,'a')+L([-8,0,22],[-8,0,34],'c');
+  s+=BOX(70,-22,0,34,44,26,'o')+L([40,0,12],[66,0,12],'dash')+PL([[60,-6,12],[68,0,12],[60,6,12]],'a',false);return SVG(s,'Isometric wireframe of the sumo robot on its ring')},
+ // 04 swarm: 8 followers + leader on a formation circle
+ ()=>{let s=HR(0,0,0,62,'dash');for(let k=0;k<8;k++){const a=k/8*6.2832,x=62*Math.cos(a),y=62*Math.sin(a);s+=L([0,0,5],[x,y,5],'g2')+BOX(x-8,y-8,0,16,16,10)+L([x,y,10],[x+8*Math.cos(a+1.57),y+8*Math.sin(a+1.57),10],'a')}
+  s+=BOX(-13,-13,0,26,26,16,'c')+L([0,0,16],[0,0,40],'c')+PL([[0,0,40],[7,7,34],[-7,-7,34]],'c');return SVG(s,'Isometric wireframe of the robot swarm')},
+ // 05 LED cube: base PCB, 25 columns, 5 layers, 125 LEDs
+ ()=>{let s=BOX(-62,-62,0,124,124,5,'l');const p=[-40,-20,0,20,40];
+  p.forEach(x=>p.forEach(y=>s+=L([x,y,5],[x,y,115],'g2')));
+  [0,1,2,3,4].forEach(z=>{const Z=25+z*22;s+=PL([[-40,-40,Z],[40,-40,Z],[40,40,Z],[-40,40,Z]],z==2?'c':'g2')});
+  s+=L([-40,-40,25],[-40,-40,113],'l')+L([40,-40,25],[40,-40,113],'l')+L([40,40,25],[40,40,113],'l')+L([-40,40,25],[-40,40,113],'l');
+  p.forEach((x,i)=>p.forEach((y,j)=>[0,1,2,3,4].forEach(z=>{const[q,r]=I(x,y,25+z*22),on=(i*7+j*13+z*5)%6==0;s+=`<circle class="${on?'dotOn':'dot'}" cx="${f1(q)}" cy="${f1(r)}" r="${on?3:1.8}"/>`})));
+  return SVG(s,'Isometric wireframe of the 5x5x5 LED cube')},
+ // 06 prosthetic leg (below-knee): foot, pylon, socket, liner, residual limb
+ ()=>{const X=[[.7071,-.7071],[-.7071,.7071]],R=(z,r,c)=>HR(0,0,z,r,c);
+  let s=BOX(-18,-15,0,60,30,7,'l')+PL([[42,-15,0],[54,-9,0],[54,9,0],[42,15,0]],'h')+L([42,-15,7],[54,-9,3],'l')+L([42,15,7],[54,9,3],'l')+L([54,-9,3],[54,9,3],'l')+BOX(-12,-10,7,20,20,8,'l');
+  s+=CYL(0,0,15,5,42,'l')+R(57,8,'a')+R(61,8,'a')+BOX(-6,-6,28,12,12,5,'c');
+  s+=R(64,12,'l')+R(106,21,'l')+R(64,8,'h')+R(106,17,'c')+R(88,17,'g2')+R(100,20,'a');
+  X.forEach(([a,b])=>{s+=L([12*a,12*b,64],[21*a,21*b,106],'l');s+=L([8*a,8*b,64],[17*a,17*b,106],'c')});
+  s+=R(150,19,'dash')+R(128,21,'g2');X.forEach(([a,b])=>s+=L([21*a,21*b,106],[19*a,19*b,150],'dash'));
+  s+=L([0,0,64],[0,0,150],'dash');return SVG('<g transform="translate(0,30)">'+s+'</g>','Isometric wireframe of a below-knee prosthetic leg')}
+];
+
+/* ---------- build the page from the config ---------- */
+const WID=[w1,w2,w3,w4,w5,w6],main=document.getElementById('projects');
+PROJECTS.forEach((p,i)=>{
+ main.insertAdjacentHTML('beforeend',`<section class="proj" id="p${i+1}"><div class="head"><div><div class="meta mono">${p.num} / ${p.year}</div><h2>${p.title}</h2><p class="ov">${p.overview}</p></div></div>
+ <div class="metrics">${p.metrics.map(m=>`<div><b>${m[0]}</b><small>${m[1]}</small></div>`).join('')}</div>
+ <div class="tags mono">${p.tags.map(t=>`<i>${t}</i>`).join('')}</div>
+ <div class="cols">${p.breakdown.map(x=>`<div><h4>${x[0]}</h4><p>${x[1]}</p></div>`).join('')}</div>
+ <div class="sgrid"><div>${story(p)}</div><figure class="isoWrap">${ISOS[i]()}<figcaption class="mono">ISOMETRIC WIREFRAME · ${p.num}</figcaption></figure></div><h3 class="mono simh">LIVE SIMULATION</h3><div class="widget" id="w${i+1}"></div>
+ ${p.youtube||p.videos.length||p.images.length?`<h3 class="mono">MEDIA</h3>${p.images.length?'<p class="zoomhint">Click any image to enlarge · click again to zoom in</p>':''}<div class="media">${med(p)}</div>`:''}</section>`);
+ WID[p.widget](document.getElementById('w'+(i+1)));
+});
+document.querySelectorAll('.vw').forEach(w=>{const v=w.querySelector('video'),b=w.querySelector('.vp'),r=w.querySelector('.vs');
+ const tg=()=>v.paused?v.play():v.pause();b.onclick=tg;v.onclick=tg;
+ v.onplay=()=>{b.textContent='❚❚'};v.onpause=()=>{b.textContent='▶'};
+ v.ontimeupdate=()=>{if(v.duration)r.value=v.currentTime/v.duration*1000};r.oninput=()=>{if(v.duration)v.currentTime=r.value/1000*v.duration}});
+document.querySelectorAll('.vw.demoV').forEach(w=>{const v=w.querySelector('video'),fit=()=>{if(!v.videoWidth)return;const ar=v.videoWidth/v.videoHeight;v.style.aspectRatio=ar;w.style.maxWidth=ar<1?Math.round(Math.min(560,innerHeight*.82*ar))+'px':'1000px'};v.addEventListener('loadedmetadata',fit);v.addEventListener('loadeddata',fit);fit()});
+/* mute every video (also covers ones that swap to the embedded copy) */
+const muteAll=()=>document.querySelectorAll('video').forEach(v=>{v.muted=true;v.defaultMuted=true;v.volume=0;v.onvolumechange=()=>{v.muted=true}});
+muteAll();document.addEventListener('play',e=>{if(e.target.tagName==='VIDEO'){e.target.muted=true}},true);
+new MutationObserver(muteAll).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});
+/* image lightbox */
+const LB=document.createElement('div');LB.id='lb';LB.innerHTML='<button aria-label="Close">×</button><div class="st"><img alt=""></div><div class="cap"></div>';document.body.appendChild(LB);
+const LI=LB.querySelector('img');
+document.addEventListener('click',e=>{const im=e.target.closest('.media img');if(im){LI.src=im.currentSrc||im.src;LB.querySelector('.cap').textContent=im.alt.replace(/[-_]/g,' ').replace(/\.\w+$/,'')+'  ·  click image to zoom, click outside or press Esc to close';LB.classList.remove('z');LB.classList.add('on');return}
+ if(!LB.classList.contains('on'))return;
+ if(e.target===LI){LB.classList.toggle('z')}else LB.classList.remove('on','z')});
+addEventListener('keydown',e=>{if(e.key==='Escape')LB.classList.remove('on','z')});
+</script></body></html>
